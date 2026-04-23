@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Archivo de construccion Ant para NetBeans - SaludApp Version 50% -->
+<project name="SaludApp50" default="run" basedir=".">
+
+    <property name="src.dir"    value="src"/>
+    <property name="build.dir"  value="build"/>
+    <property name="dist.dir"   value="dist"/>
+    <property name="main.class" value="saludapp50.Main"/>
+
+    <!-- Limpia los archivos compilados -->
+    <target name="clean" description="Elimina archivos compilados">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+        <echo message="Proyecto limpiado."/>
+    </target>
+
+    <!-- Compila el codigo fuente -->
+    <target name="compile" description="Compila el proyecto">
+        <mkdir dir="${build.dir}"/>
+        <javac srcdir="${src.dir}"
+               destdir="${build.dir}"
+               includeantruntime="false"
+               encoding="UTF-8"
+               source="1.8"
+               target="1.8">
+        </javac>
+        <echo message="Compilacion exitosa."/>
+    </target>
+
+    <!-- Ejecuta la aplicacion -->
+    <target name="run" depends="compile" description="Ejecuta la aplicacion">
+        <java classname="${main.class}" classpath="${build.dir}" fork="true"/>
+    </target>
+
+    <!-- Crea el archivo JAR ejecutable -->
+    <target name="jar" depends="compile" description="Crea el JAR ejecutable">
+        <mkdir dir="${dist.dir}"/>
+        <jar destfile="${dist.dir}/SaludApp50.jar" basedir="${build.dir}">
+            <manifest>
+                <attribute name="Main-Class" value="${main.class}"/>
+                <attribute name="Created-By" value="Estudiante - v0.5"/>
+            </manifest>
+        </jar>
+        <echo message="JAR creado: ${dist.dir}/SaludApp50.jar"/>
+    </target>
+
+</project>
