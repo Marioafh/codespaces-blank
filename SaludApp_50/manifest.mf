@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+Main-Class: saludapp50.Main
+X-COMMENT: Monitor de Salud v0.5
+
